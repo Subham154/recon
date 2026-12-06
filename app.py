@@ -110,7 +110,9 @@ file_a = col1.file_uploader("System A, for example store orders", type="csv")
 file_b = col2.file_uploader("System B, for example fulfillment", type="csv")
 st.caption(
     "You only need an ID column and an amount column. Remove customer names and emails first. "
-    "Files are processed in memory and never saved."
+    "Files are processed in memory and never saved. By uploading, you agree to the "
+    "[Terms of Use](https://recon-landingon.netlify.app/terms) and "
+    "[Privacy Policy](https://recon-landingon.netlify.app/privacy)."
 )
 
 with st.expander("No files handy? Use the sample data"):

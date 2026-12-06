@@ -83,6 +83,9 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3.6vw,2.7rem)
 .final p{color:var(--muted);margin:0 0 1.8rem;font-size:1.1rem}
 footer{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--muted);font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--ink)}
+.flinks{display:flex;flex-wrap:wrap;gap:1.2rem}
 
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
@@ -197,8 +200,8 @@ html{scroll-behavior:auto}
 
 <footer>
   <div class="wrap">
-    <span>Recon. Early version.</span>
-    <span>Files are processed in memory and not saved.</span>
+    <span>Recon. Early version. Files are processed in memory and not saved.</span>
+    <span class="flinks"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="mailto:shubpm2@gmail.com">Contact</a></span>
   </div>
 </footer>
 
