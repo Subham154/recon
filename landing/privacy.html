@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - Recon</title>
+<meta name="description" content="How Recon handles your information: no accounts, uploaded files processed in memory and not saved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C1B17;--muted:#6B675C;--rule:#D9D3C3;--paper:#F7F4EC;--accent:#1F5C4A;--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--rule)}
+.brand{font-family:var(--mono);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);text-decoration:none;font-weight:500}
+.nav-links{display:flex;gap:1.6rem;font-size:.95rem}
+.nav-links a{color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--ink)}
+main{max-width:720px;padding:64px 0 88px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.3rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 1.2rem}
+.summary{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:1.2rem 0;margin:2rem 0 2.6rem;color:var(--ink)}
+.summary p{margin:0 0 .6rem}.summary ul{margin:0;padding-left:1.2rem}.summary li{margin:.3rem 0}
+h2{font-family:var(--serif);font-weight:500;font-size:1.6rem;line-height:1.2;letter-spacing:-.01em;margin:2.6rem 0 .8rem}
+h3{font-size:1rem;font-weight:600;margin:1.6rem 0 .4rem}
+p,li{color:#3A3830}
+ul{padding-left:1.2rem}
+li{margin:.35rem 0}
+strong{color:var(--ink);font-weight:600}
+.caps{text-transform:uppercase;font-size:.92rem;letter-spacing:.01em}
+footer{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+footer a{color:var(--muted)}
+.flinks{display:flex;gap:1.2rem}
+@media(max-width:420px){.wrap{padding:0 18px}main{padding:44px 0 64px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="/">Recon</a>
+    <div class="nav-links">
+      <a href="/privacy" aria-current="page">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </nav>
+  <main>
+    <p class="eyebrow">Effective December 6, 2026</p>
+    <h1>Privacy Policy</h1>
+    <p>This policy explains what happens to information when you visit this website or use the Recon tool at <a href="https://recon-check.streamlit.app">recon-check.streamlit.app</a> (together, the "Service"). Recon is run by an individual developer ("we", "us").</p>
+
+    <div class="summary">
+      <p><strong>The short version</strong></p>
+      <ul>
+        <li>There are no accounts, no signup, and no forms. We do not ask for your name, email, or payment details.</li>
+        <li>Files you upload are processed in memory to produce your results and are not saved by us.</li>
+        <li>Recon only needs two columns: a record ID (such as an order number) and an amount.</li>
+        <li>We do not sell or share your information, and we do not use advertising or tracking cookies.</li>
+      </ul>
+    </div>
+
+    <h2>1. Files you upload</h2>
+    <p>When you upload CSV files to the Recon tool, the files are read into memory for the length of your session so the tool can compare them. Recon uses only the ID column and amount column you select. When your session ends or you close the page, the data is discarded. We do not write your files to a database or disk, and we do not keep copies.</p>
+    <p>The results, including any CSV you download, are created in your browser session and are not stored by us.</p>
+    <p><strong>Please remove personal information before uploading.</strong> Recon does not need customer names, email addresses, phone numbers, street addresses, payment card numbers, or any other personal details. If a file you upload contains them, they are read into memory with the rest of the file but are not used, stored, or shared by us. You are responsible for deciding what you upload.</p>
+
+    <h2>2. Information collected automatically</h2>
+    <p>We do not run our own analytics or tracking scripts. The Service relies on third-party providers that, like nearly every website, automatically receive basic technical information when your browser connects to them, such as your IP address, browser type, the pages requested, and the time of the request.</p>
+    <ul>
+      <li><strong>Netlify</strong> hosts this website and may keep standard server logs and aggregate, cookie-free traffic statistics.</li>
+      <li><strong>Streamlit Community Cloud</strong> (operated by Snowflake Inc.) hosts the Recon tool. It may keep its own logs and set cookies that are needed for the app to work, such as session and security cookies.</li>
+      <li><strong>Google Fonts</strong> serves the typefaces on these pages, so your browser requests font files from Google.</li>
+    </ul>
+    <p>These providers handle that information under their own privacy policies. We do not use it to identify you.</p>
+
+    <h2>3. Cookies</h2>
+    <p>This website does not set cookies. The Recon tool may use strictly necessary cookies set by its hosting provider to keep your session working. We do not use advertising, profiling, or cross-site tracking cookies.</p>
+
+    <h2>4. Emails you send us</h2>
+    <p>If you email us, we receive your email address and whatever you include in the message. We use it only to reply to you and keep it only as long as needed for that conversation.</p>
+
+    <h2>5. How we use and share information</h2>
+    <p>We use information only to run the Service, keep it secure, and answer your messages. We do not sell, rent, or trade personal information, and we do not "share" it for cross-context behavioral advertising, as those terms are defined under California law. We may disclose information if required by law, or to protect the rights, safety, or property of users, the public, or us.</p>
+
+    <h2>6. Security</h2>
+    <p>Connections to the Service are encrypted with HTTPS. No method of transmission or processing over the internet is completely secure, so we cannot guarantee absolute security, which is one more reason to remove personal details from files before you upload them.</p>
+
+    <h2>7. Children</h2>
+    <p>The Service is meant for businesses and is not directed to children under 13. We do not knowingly collect personal information from children. If you believe a child has sent us personal information, contact us and we will delete it.</p>
+
+    <h2>8. Your privacy rights</h2>
+    <p>Because we do not store your uploaded files or keep user accounts, we generally hold no personal information about you. Depending on where you live, including California and other U.S. states with privacy laws, or the European Economic Area and the United Kingdom, you may have the right to ask what personal information we hold about you, to ask us to correct or delete it, and to opt out of its sale or sharing. To make a request, email us at the address below. We will not treat you differently for exercising these rights.</p>
+
+    <h2>9. International users</h2>
+    <p>The Service is operated from the United States, and our hosting providers may process information in the United States and other countries. By using the Service, you understand that information may be processed outside your country.</p>
+
+    <h2>10. Changes to this policy</h2>
+    <p>We may update this policy, for example if we add new features or paid plans. When we do, we will change the effective date at the top of this page. If a change is significant, we will make a reasonable effort to point it out on the website.</p>
+
+    <h2>11. Contact</h2>
+    <p>Questions or requests about privacy: <a href="mailto:shubpm2@gmail.com">shubpm2@gmail.com</a></p>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <span>Recon. Early version.</span>
+    <span class="flinks"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="mailto:shubpm2@gmail.com">Contact</a></span>
+  </div>
+</footer>
+</body>
+</html>
