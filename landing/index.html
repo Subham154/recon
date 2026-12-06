@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recon - Do your two systems agree?</title>
+<meta name="description" content="Recon compares exports from two business systems, finds the records that are missing or do not match, and shows what they are worth.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C1B17;--muted:#6B675C;--rule:#D9D3C3;--paper:#F7F4EC;--accent:#1F5C4A;--alert:#B03A20;--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--rule)}
+.brand{font-family:var(--mono);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);text-decoration:none;font-weight:500}
+.nav-links{display:flex;gap:1.6rem;align-items:center;font-size:.95rem}
+.nav-links a.plain{color:var(--muted);text-decoration:none}
+.nav-links a.plain:hover{color:var(--ink)}
+
+.btn{display:inline-block;font-family:var(--sans);font-weight:500;font-size:1rem;text-decoration:none;color:var(--paper);background:var(--ink);padding:.85rem 1.4rem;border-radius:2px;border:1px solid var(--ink);transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn:active{transform:translateY(1px)}
+.btn.small{padding:.5rem .95rem;font-size:.9rem}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.09s)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes flagin{from{background:transparent}}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:72px 0 88px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 1.2rem}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,5.4vw,4.2rem);line-height:1.04;letter-spacing:-.02em;margin:0 0 1.4rem}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:30rem;margin:0 0 2rem}
+.lede strong{color:var(--ink);font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem}
+.link-arrow{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+.link-arrow:hover{border-color:var(--ink)}
+.micro{font-size:.88rem;color:var(--muted);margin:1.1rem 0 0}
+
+.ledger{background:#FBF9F3;border:1px solid var(--rule);border-radius:3px;padding:20px 22px 18px;box-shadow:0 1px 0 var(--rule),0 18px 40px -24px rgba(28,27,23,.28);font-family:var(--mono);font-size:.82rem}
+.ledger-head{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem;padding-bottom:.7rem;border-bottom:1px solid var(--ink);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lrow{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem;padding:.55rem .5rem;margin:0 -.5rem;border-bottom:1px solid var(--rule);animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d)*.16s + .5s)}
+.lrow.flag{background:rgba(176,58,32,.07);animation:rise .55s cubic-bezier(.2,.7,.2,1) both,flagin .6s ease both;animation-delay:calc(var(--d)*.16s + .5s),2.1s}
+.lrow.gap{color:var(--muted);text-align:center;display:block;letter-spacing:.3em}
+.cell{display:flex;justify-content:space-between;gap:.6rem}
+.cell i{font-style:normal;color:var(--muted)}
+.gone{color:var(--alert);font-style:italic}
+.tag{grid-column:1 / -1;margin-top:.4rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--alert);animation:fadein .5s ease both;animation-delay:2.25s}
+.lfoot{display:flex;justify-content:space-between;align-items:baseline;padding-top:1rem;margin-top:.3rem;border-top:2px solid var(--ink)}
+.lfoot span{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lfoot b{font-size:1.9rem;font-weight:500;color:var(--alert);letter-spacing:-.02em}
+.ledger-note{font-family:var(--sans);font-size:.78rem;color:var(--muted);margin:.8rem 0 0}
+
+section{padding:88px 0;border-top:1px solid var(--rule)}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 1rem}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 1.2rem}
+.cols{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.prose p{margin:0 0 1.1rem;color:var(--muted);font-size:1.08rem;max-width:36rem}
+.prose p strong{color:var(--ink);font-weight:500}
+
+.steps{list-style:none;margin:2.4rem 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:1.6rem 0;border-top:1px solid var(--rule)}
+.steps li:last-child{border-bottom:1px solid var(--rule)}
+.num{font-family:var(--mono);font-size:1.5rem;color:var(--accent);font-weight:500;line-height:1.3}
+.steps h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;margin:0 0 .3rem;letter-spacing:-.01em;line-height:1.25}
+.steps p{margin:0;color:var(--muted);max-width:38rem}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:2.4rem}
+.three div{border-top:2px solid var(--ink);padding-top:1rem}
+.three h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;margin:0 0 .5rem;line-height:1.25}
+.three p{margin:0;color:var(--muted);font-size:1rem}
+
+.final{padding:96px 0 104px}
+.final h2{font-size:clamp(2.2rem,4.6vw,3.4rem);max-width:16ch;margin-bottom:1rem}
+.final p{color:var(--muted);margin:0 0 1.8rem;font-size:1.1rem}
+footer{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+.hero{grid-template-columns:1fr;gap:40px;padding:48px 0 64px}
+.cols{grid-template-columns:1fr;gap:8px}
+.three{grid-template-columns:1fr;gap:28px}
+section{padding:64px 0}
+.steps li{grid-template-columns:56px 1fr;gap:12px}
+.nav-links a.plain{display:none}
+}
+@media(max-width:420px){
+.ledger{padding:16px 14px;font-size:.72rem}
+.lfoot b{font-size:1.5rem}
+.wrap{padding:0 18px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+.js .reveal{opacity:1!important;transform:none!important}
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="#top">Recon</a>
+    <div class="nav-links">
+      <a class="plain" href="#how">How it works</a>
+      <a class="btn small" href="http://localhost:8501">Try it</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <p class="eyebrow rise" style="--i:0">Reconciliation for small online businesses</p>
+      <h1 class="rise" style="--i:1">Do your two systems <em>agree</em>?</h1>
+      <p class="lede rise" style="--i:2">Your store says <strong>1,250 orders</strong>. Your fulfillment tool says <strong>1,238</strong>. Recon finds the 12 that went missing and tells you what they were worth.</p>
+      <div class="cta-row rise" style="--i:3">
+        <a class="btn" href="http://localhost:8501">Try it with your files</a>
+        <a class="link-arrow" href="#how">See how it works</a>
+      </div>
+      <p class="micro rise" style="--i:4">No signup. Upload two CSV files.</p>
+    </div>
+
+    <div class="ledger rise" style="--i:3" role="img" aria-label="Example: two order lists compared side by side, with one missing order and one wrong amount flagged">
+      <div class="ledger-head"><span>Store orders</span><span>Fulfillment</span></div>
+      <div class="lrow" style="--d:0"><div class="cell">ORD-00084 <i>$96.15</i></div><div class="cell">ORD-00084 <i>$96.15</i></div></div>
+      <div class="lrow flag" style="--d:1"><div class="cell">ORD-00085 <i>$103.06</i></div><div class="cell gone">not found</div><div class="tag">Missing from fulfillment: $103.06</div></div>
+      <div class="lrow" style="--d:2"><div class="cell">ORD-00086 <i>$58.40</i></div><div class="cell">ORD-00086 <i>$58.40</i></div></div>
+      <div class="lrow gap" style="--d:3">...</div>
+      <div class="lrow" style="--d:4"><div class="cell">ORD-00127 <i>$72.90</i></div><div class="cell">ORD-00127 <i>$72.90</i></div></div>
+      <div class="lrow flag" style="--d:5"><div class="cell">ORD-00128 <i>$223.83</i></div><div class="cell">ORD-00128 <i>$218.83</i></div><div class="tag">Amount differs by $5.00</div></div>
+      <div class="lrow" style="--d:6"><div class="cell">ORD-00129 <i>$41.20</i></div><div class="cell">ORD-00129 <i>$41.20</i></div></div>
+      <div class="lfoot"><span>Value at risk</span><b id="total">$1,088.30</b></div>
+      <p class="ledger-note">Example data. The full sample file has 1,250 orders: 12 missing and 3 with the wrong amount.</p>
+    </div>
+  </header>
+</div>
+
+<section>
+  <div class="wrap cols">
+    <div class="reveal">
+      <p class="kicker">The problem</p>
+      <h2>Small gaps between systems add up to real money.</h2>
+    </div>
+    <div class="prose reveal">
+      <p>An order is paid in your store and never reaches the warehouse. A refund is issued in one tool and never recorded in the other. A few hundred orders are each off by a few dollars.</p>
+      <p>Nobody notices until a customer complains, because checking means exporting two spreadsheets and comparing them by hand.</p>
+      <p><strong>Recon does that comparison for you</strong> and puts a dollar figure on every gap.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">How it works</p>
+      <h2>Two files in. One number out.</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span class="num">01</span><div><h3>Upload an export from each system</h3><p>Any CSV works: your store, a shipping tool, a payment processor, a database export. Recon needs one column that identifies each record and one with the amount.</p></div></li>
+      <li class="reveal"><span class="num">02</span><div><h3>Tell Recon which columns to compare</h3><p>It guesses the ID and amount columns for you. Change them if it guessed wrong.</p></div></li>
+      <li class="reveal"><span class="num">03</span><div><h3>Read what is missing and what it is worth</h3><p>You get the records missing from either side, the amounts that disagree, a dollar total, and a CSV to hand to whoever fixes it.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Why Recon</p>
+      <h2>Built for teams without a data team.</h2>
+    </div>
+    <div class="three">
+      <div class="reveal"><h3>Nothing to set up</h3><p>No data warehouse, no dbt, no engineers. If you can export a CSV, you can run a check.</p></div>
+      <div class="reveal"><h3>Dollars, not just row counts</h3><p>Every problem comes with what it is worth, so you know what to fix first.</p></div>
+      <div class="reveal"><h3>Your files are not kept</h3><p>Files are processed in memory and not saved. Remove customer names and emails first, since only an ID and an amount are needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap reveal">
+    <h2>Find out what is missing.</h2>
+    <p>Upload two files and see the result. No signup.</p>
+    <a class="btn" href="http://localhost:8501">Try it with your files</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Recon. Early version.</span>
+    <span>Files are processed in memory and not saved.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reduce) {
+    els.forEach(function (e) { e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+  var total = document.getElementById('total');
+  if (total && !reduce) {
+    var target = 1088.30;
+    total.textContent = '$0.00';
+    setTimeout(function () {
+      var start = null, dur = 1400;
+      function tick(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        total.textContent = '$' + (target * eased).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }, 2300);
+  }
+})();
+</script>
+</body>
+</html>
